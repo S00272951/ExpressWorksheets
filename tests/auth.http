@@ -71,3 +71,14 @@ Authorization: Bearer {{accessToken}}
 DELETE {{endpoint}}/cars/6ab57d2deb148622a2c35dc2 HTTP/1.1
 content-type: application/json
 Authorization: Bearer {{accessToken}}
+
+###
+@cookieValue = {{login.response.headers.Set-Cookie}}
+
+### Refresh (send login first)
+POST {{endpoint}}/auth/refresh HTTP/1.1
+Cookie: {{cookieValue}}
+
+### Logout
+POST {{endpoint}}/auth/logout HTTP/1.1
+Cookie: {{cookieValue}}

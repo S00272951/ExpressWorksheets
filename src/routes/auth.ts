@@ -7,6 +7,9 @@ import { registerZSchema, loginZSchema } from '../models/users';
 const router = Router();
 const authController = new AuthController();
 
+router.post('/refresh', authController.refresh);
+router.post('/logout', authController.logout);
+
 router.post('/register', validate(registerZSchema), authController.register);
 router.post('/login', validate(loginZSchema), authController.login);
 router.get('/me', authenticateJWT, authController.me);
